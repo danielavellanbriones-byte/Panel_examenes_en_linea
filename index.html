@@ -1,19 +1,529 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-<meta name="theme-color" content="#651b37" />
+<html lang="es"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#651b37">
 <title>Evaluaciones en línea | UE Jacinto Burgos Pinargote</title>
 
 <!-- Preconexión rápida a servidores críticos -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin="">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin="">
 
 <!-- Carga asíncrona de fuentes y KaTeX para no bloquear el primer pintado (FCP) -->
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <style>
 :root{
@@ -163,6 +673,7 @@ header{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom
 .proctor-rec{display:flex;align-items:center;gap:5px;color:#ef4444}
 .proctor-dot{width:8px;height:8px;background:#ef4444;border-radius:50%;display:inline-block;animation:pulseRed 1.2s infinite}
 @keyframes pulseRed{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes warnPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 .proctor-view{position:relative;width:100%;height:105px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .proctor-view video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .proctor-overlay-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,23,42,.75);color:#fff;text-align:center;padding:8px;font-size:11px}
@@ -350,10 +861,10 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
 </style>
 
 <!-- Firebase SDKs Compat cargados con defer para no bloquear el renderizado -->
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script defer="" src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer="" src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer="" src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script defer="" src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 
 <!-- KaTeX diferido -->
 </head>
@@ -381,7 +892,7 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
     </div>
     <div class="hero-art">
       <div class="circle">10/10</div>
-      <p>Nube Global · Ecuaciones Visuales & Supervisión Proctor</p>
+      <p>Nube Global · Ecuaciones Visuales &amp; Supervisión Proctor</p>
     </div>
   </section>
 
@@ -425,7 +936,8 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
         <h2 class="section-title">Reglas de evaluación</h2>
         <div class="stack topgap">
           <div class="notice red"><b>Política de infracciones y cámara:</b> durante el examen, minimizar la ventana, cambiar de pestaña, perder el foco o salir de pantalla completa tomará una <b>captura fotográfica de evidencia</b> y provocará la anulación inmediata con calificación de <b>0/10</b>.</div>
-          <div class="tile"><b>📸 Supervisión por cámara web</b><p>El sistema realiza capturas periódicas de seguridad y registra evidencia fotográfica en la nube para verificación del docente.</p></div>
+          <div class="tile"><b>📸 Supervisión por cámara web</b><p>El sistema realiza capturas periódicas de seguridad y registra evidencia fotográfica en la nube. Si la cámara no detecta a nadie durante <b>10 segundos</b>, o si <b>otra persona se pone a tu lado</b>, se registra 1 infracción y se te avisará; con <b>3 infracciones</b> el examen se cierra y se califica con lo respondido hasta ese momento.</p></div>
+          <div class="tile"><b>🧮 Exámenes de Matemáticas</b><p>Si el docente lo solicita, al terminar la prueba tendrás <b>5 minutos</b> para subir fotos o un PDF de tus procedimientos. En esa etapa sí puedes minimizar la pantalla.</p></div>
           <div class="tile"><b>⏱ Publicación de calificaciones</b><p>Al terminar la prueba, tu nota se guarda en la nube. Podrás consultarla haciendo clic en <b>"Mis calificaciones"</b> una vez que el docente las haya publicado oficialmente.</p></div>
           <div class="tile"><b>🧩 Actividades Interactivas y Ecuaciones</b><p>Los exámenes incluyen crucigramas, sopas de letras, unir con líneas, completar frases, verdadero o falso múltiple, gráficos para etiquetar partes y renderizado matemático.</p></div>
         </div>
@@ -500,14 +1012,14 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
             <p class="hint">Define directamente la fecha y hora exacta de inicio y de cierre de la evaluación.</p>
             <form id="examForm" class="stack topgap">
               <div class="form-grid">
-                <label class="field fullspan"><span>Título del examen</span><input id="examTitle" placeholder="Ej. Evaluación del segundo trimestre" required maxlength="120"></label>
-                <label class="field"><span>Nombre del profesor</span><input id="examTeacher" placeholder="Nombre del docente" required maxlength="100" readonly></label>
-                <label class="field"><span>Materia</span><input id="examSubject" placeholder="Ej. Matemáticas / Ciencias Naturales" required maxlength="100"></label>
-                <label class="field"><span>Nivel / Curso al que pertenece el examen</span><select id="examLevel" required></select></label>
-                <label class="field"><span>Paralelo</span><select id="examParallel" required></select></label>
-                <label class="field"><span>Fecha y hora de inicio</span><input id="examStartDateTime" type="datetime-local" required></label>
-                <label class="field"><span>Fecha y hora de cierre</span><input id="examEndDateTime" type="datetime-local" required></label>
-                <label class="field fullspan"><span>Segundos por pregunta</span><input id="examSeconds" type="number" min="5" max="3600" step="1" value="60" required></label>
+                <label class="field fullspan"><span>Título del examen</span><input id="examTitle" placeholder="Ej. Evaluación del segundo trimestre" required="" maxlength="120"></label>
+                <label class="field"><span>Nombre del profesor</span><input id="examTeacher" placeholder="Nombre del docente" required="" maxlength="100" readonly=""></label>
+                <label class="field"><span>Materia</span><input id="examSubject" placeholder="Ej. Matemáticas / Ciencias Naturales" required="" maxlength="100"></label>
+                <label class="field"><span>Nivel / Curso al que pertenece el examen</span><select id="examLevel" required=""></select></label>
+                <label class="field"><span>Paralelo</span><select id="examParallel" required=""></select></label>
+                <label class="field"><span>Fecha y hora de inicio</span><input id="examStartDateTime" type="datetime-local" required=""></label>
+                <label class="field"><span>Fecha y hora de cierre</span><input id="examEndDateTime" type="datetime-local" required=""></label>
+                <label class="field fullspan"><span>Segundos por pregunta</span><input id="examSeconds" type="number" min="5" max="3600" step="1" value="60" required=""></label>
                 <label class="field fullspan" style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px;border:1px solid #e2e6ee;border-radius:11px;background:#fcfdfe">
                   <input id="examMathWorkUpload" type="checkbox" style="width:18px;height:18px;accent-color:var(--wine)">
                   <span>Solicitar desarrollo en hoja al finalizar (solo Matemáticas): habilitar 5 minutos para adjuntar fotos o PDF</span>
@@ -669,7 +1181,7 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
       <button type="button" class="math-key" data-latex="\cos\left(#0\right)"><span>cos</span><small>Coseno</small></button>
       <button type="button" class="math-key" data-latex="\tan\left(#0\right)"><span>tan</span><small>Tangente</small></button>
       <button type="button" class="math-key" data-latex="\log_{#?}\left(#0\right)"><span>log</span><small>Logaritmo</small></button>
-      <button type="button" class="math-key" data-latex="\begin{pmatrix}#0 & #? \\ #? & #?\end{pmatrix}"><span>[ ⋮ ]</span><small>Matriz 2x2</small></button>
+      <button type="button" class="math-key" data-latex="\begin{pmatrix}#0 &amp; #? \\ #? &amp; #?\end{pmatrix}"><span>[ ⋮ ]</span><small>Matriz 2x2</small></button>
       <button type="button" class="math-key" data-latex="^\circ"><span>°</span><small>Grados</small></button>
     </div>
 
@@ -808,7 +1320,7 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
       <span>Prof. Avellán</span>
     </div>
     <div class="proctor-view">
-      <video id="proctorWebcamFeed" autoplay playsinline muted></video>
+      <video id="proctorWebcamFeed" autoplay="" playsinline="" muted=""></video>
       <div class="proctor-overlay-text" id="proctorFallbackText">
         <span style="font-size:18px">🛡️</span>
         <span style="font-weight:bold;margin-top:2px">Monitoreando</span>
@@ -896,6 +1408,137 @@ let interval = null;
 let snapshotInterval = null;
 let finalizing = false;
 let reviewingAttemptId = null;
+
+// Variables del monitor facial / proctor (antes no estaban declaradas y en modo estricto
+// provocaban un ReferenceError que bloqueaba el botón "Finalizar y enviar").
+let faceCheckInterval = null;
+let faceMissingSince = null;
+let faceInfractionCount = 0;
+let faceDetectorInstance = null;
+let faceDetectionBusy = false;
+let snapshotSyncTimer = null;
+let multiFaceSince = null;
+
+// ===== Sonido de error (Web Audio, no requiere archivos) =====
+let examAudioCtx = null;
+function unlockExamAudio(){
+  try {
+    if (!examAudioCtx) examAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (examAudioCtx.state === 'suspended') examAudioCtx.resume();
+  } catch(_) {}
+}
+function playErrorSound(strong = true){
+  try {
+    unlockExamAudio();
+    const ctx = examAudioCtx; if (!ctx) return;
+    const t0 = ctx.currentTime;
+    const beeps = strong ? [0, 0.28, 0.56] : [0];
+    beeps.forEach(off => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square';
+      o.frequency.setValueAtTime(880, t0 + off);
+      o.frequency.exponentialRampToValueAtTime(220, t0 + off + 0.22);
+      g.gain.setValueAtTime(0.0001, t0 + off);
+      g.gain.exponentialRampToValueAtTime(0.35, t0 + off + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + off + 0.24);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t0 + off); o.stop(t0 + off + 0.26);
+    });
+  } catch(_) {}
+}
+function playTickSound(){
+  try {
+    unlockExamAudio(); const ctx = examAudioCtx; if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain(), t0 = ctx.currentTime;
+    o.type = 'sine'; o.frequency.value = 660;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.2, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+    o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + 0.14);
+  } catch(_) {}
+}
+
+// Aviso visible al estudiante por cada infracción de ausencia de rostro
+function showStudentWarning(count, kind = 'absent'){
+  let box = $('faceWarningBox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'faceWarningBox';
+    box.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(120,10,30,.55);backdrop-filter:blur(3px)';
+    $('examScreen').appendChild(box);
+  }
+  const restantes = 3 - count;
+  const titulo = kind === 'multi' ? 'SE DETECTÓ OTRA PERSONA A TU LADO' : 'NO HAY NADIE FRENTE A LA CÁMARA';
+  const detalle = kind === 'multi'
+    ? 'Nadie más debe acercarse durante la evaluación. Se tomó una foto de evidencia.'
+    : 'La cámara no te detectó durante 10 segundos. Mantente siempre frente a la cámara. Se tomó una foto de evidencia.';
+  const pie = count >= 3
+    ? 'Alcanzaste 3 infracciones: el examen se cierra y se califica con lo respondido hasta ahora.'
+    : `Te ${restantes === 1 ? 'queda 1 oportunidad' : 'quedan ' + restantes + ' oportunidades'}. A la 3.ª infracción el examen se cierra.`;
+  box.innerHTML = `
+    <div style="background:#fff;border:5px solid #c22544;border-radius:24px;max-width:760px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:warnPop .25s ease-out">
+      <div style="font-size:clamp(54px,9vw,84px);line-height:1">${count >= 3 ? '⛔' : '⚠️'}</div>
+      <div style="font-size:clamp(30px,5.5vw,52px);font-weight:900;color:#c22544;margin:10px 0 6px;letter-spacing:-.5px">INFRACCIÓN ${count} DE 3</div>
+      <div style="font-size:clamp(22px,3.8vw,34px);font-weight:900;color:#181c25;line-height:1.2">${titulo}</div>
+      <p style="font-size:clamp(16px,2.4vw,21px);color:#4a2230;line-height:1.5;margin:16px 0 10px">${detalle}</p>
+      <div style="font-size:clamp(18px,2.8vw,24px);font-weight:800;color:#992641;background:#fff0f3;border-radius:14px;padding:12px 14px">${pie}</div>
+      ${count < 3 ? '<button type="button" class="btn" id="faceWarningOk" style="margin-top:20px;font-size:20px;padding:14px 34px">Entendido, continuar</button>' : ''}
+    </div>`;
+  box.style.display = 'flex';
+  playErrorSound(true);
+  const ok = $('faceWarningOk'); if (ok) ok.onclick = () => { box.style.display = 'none'; };
+  clearTimeout(box._t); if (count < 3) box._t = setTimeout(() => { box.style.display = 'none'; }, 12000);
+}
+
+// Aviso previo grande (cuenta regresiva) en la parte superior de la prueba
+function showBigPreWarning(html){
+  let bar = $('bigPreWarning');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'bigPreWarning';
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99998;background:#c22544;color:#fff;text-align:center;padding:16px 20px;font-weight:900;font-size:clamp(22px,4vw,36px);line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pulseRed 1s infinite';
+    $('examScreen').appendChild(bar);
+  }
+  bar.innerHTML = html; bar.style.display = 'block';
+}
+function hideBigPreWarning(){ const bar = $('bigPreWarning'); if (bar) bar.style.display = 'none'; }
+
+// Utilidades de pantalla completa compatibles con Chrome, Edge, Firefox y Safari
+function getFullscreenElement(){
+  return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+}
+function requestExamFullscreen(){
+  const el = document.documentElement;
+  try {
+    const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!fn) return Promise.reject(new Error('Pantalla completa no soportada'));
+    const r = fn.call(el, { navigationUI: 'hide' });
+    return (r && typeof r.then === 'function') ? r : Promise.resolve();
+  } catch (e) { return Promise.reject(e); }
+}
+function exitExamFullscreen(){
+  try {
+    if (!getFullscreenElement()) return Promise.resolve();
+    const fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    const r = fn && fn.call(document);
+    return (r && typeof r.then === 'function') ? r.catch(()=>{}) : Promise.resolve();
+  } catch (_) { return Promise.resolve(); }
+}
+
+// Sube a la nube las capturas tomadas durante el examen (así la evidencia queda guardada
+// aunque el estudiante cierre la ventana).
+function syncSnapshotsToCloud(immediate = false){
+  if (!live || !cloudReady || !db) return;
+  const doSync = () => {
+    snapshotSyncTimer = null;
+    if (!live) return;
+    db.collection(COL_ATTEMPTS).doc(live.attemptId).set({
+      proctorSnapshots: Array.isArray(live.snapshots) ? live.snapshots : [],
+      faceInfractions: Number(live.faceInfractions || 0),
+      lastSeenAt: Date.now()
+    }, { merge: true }).catch(()=>{});
+  };
+  clearTimeout(snapshotSyncTimer);
+  if (immediate) doSync(); else snapshotSyncTimer = setTimeout(doSync, 1500);
+}
 
 // Variables para el Editor Gráfico Flotante de Ecuaciones
 let activeMathTargetInput = null;
@@ -3414,7 +4057,7 @@ if($('exportBackupBtn')) {
 // ==========================================
 // 7. FLUJO DE EXAMEN + CAPTURAS DE EVIDENCIA PROCTOR
 // ==========================================
-function captureProctorSnapshot(label, isInfraction = false) {
+function captureProctorSnapshot(label, isInfraction = false, force = false) {
   if (!live) return;
   const videoEl = $('proctorWebcamFeed');
   if (!videoEl || !videoEl.srcObject || videoEl.readyState < 2) return;
@@ -3427,7 +4070,7 @@ function captureProctorSnapshot(label, isInfraction = false) {
     const dataUrl = canvas.toDataURL('image/jpeg', 0.5);
 
     if (!Array.isArray(live.snapshots)) live.snapshots = [];
-    if (live.snapshots.length >= 12 && !isInfraction) return;
+    if (live.snapshots.length >= 12 && !isInfraction && !force) return;
 
     live.snapshots.push({
       image: dataUrl,
@@ -3435,74 +4078,155 @@ function captureProctorSnapshot(label, isInfraction = false) {
       isInfraction: Boolean(isInfraction),
       timestamp: Date.now()
     });
+    syncSnapshotsToCloud(Boolean(isInfraction || force));
   } catch (err) {}
 }
 
 async function initFacePresenceMonitor() {
   clearInterval(faceCheckInterval);
   faceMissingSince = null;
+  multiFaceSince = null;
   faceInfractionCount = 0;
   faceDetectorInstance = null;
   const videoEl = $('proctorWebcamFeed');
   if (!videoEl) return;
-  try {
-    // MediaPipe ofrece detección facial en navegadores Chromium modernos.
-    const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
-    const fileset = await vision.FilesetResolver.forVisionTasks(
-      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
-    );
-    faceDetectorInstance = await vision.FaceDetector.createFromOptions(fileset, {
-      baseOptions: {
-        modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',
-        delegate: 'CPU'
-      },
-      runningMode: 'VIDEO',
-      minDetectionConfidence: 0.55
-    });
-    if (!live) return;
-    faceCheckInterval = setInterval(async () => {
-      if (!live || !live.strict || faceDetectionBusy || videoEl.readyState < 2) return;
-      faceDetectionBusy = true;
-      try {
-        const result = faceDetectorInstance.detectForVideo(videoEl, performance.now());
-        const found = Boolean(result && result.detections && result.detections.length);
-        if (found) {
-          faceMissingSince = null;
-          const status = $('proctorFallbackText');
-          if (status) status.style.display = 'none';
-        } else {
-          if (faceMissingSince === null) faceMissingSince = Date.now();
-          const absentMs = Date.now() - faceMissingSince;
-          if (absentMs >= 30000) {
-            faceInfractionCount++;
-            await captureProctorSnapshot(`INFRACCIÓN ${faceInfractionCount}/3: rostro no detectado durante más de 30 segundos`, true);
-            if (live) live.faceInfractions = faceInfractionCount;
-            faceMissingSince = Date.now();
-            const status = $('proctorFallbackText');
-            if (status) {
-              status.innerHTML = `<b>Rostro no detectado</b><small>${faceInfractionCount} de 3 infracciones</small>`;
-              status.style.display = 'flex';
-            }
-            if (faceInfractionCount >= 3) {
-              finishExam('infraccion', 'El sistema registró 3 infracciones por ausencia del rostro frente a la cámara.');
-            }
-          }
-        }
-      } catch (err) {
-        // Si la cámara no entrega un fotograma válido, no se atribuye una infracción al estudiante.
-      } finally {
-        faceDetectionBusy = false;
-      }
-    }, 2000);
-  } catch (err) {
-    // No se generan infracciones automáticas si no pudo inicializarse el detector.
-    const status = $('proctorFallbackText');
-    if (status) {
-      status.innerHTML = '<b>Cámara activa</b><small>Detección facial no disponible en este navegador o sin conexión.</small>';
-      status.style.display = 'flex';
-    }
-    console.warn('No fue posible iniciar la detección facial:', err);
+
+  // Esperar a que la cámara entregue imagen real
+  for (let i = 0; i < 60 && (videoEl.readyState < 2 || !videoEl.videoWidth); i++) await new Promise(r => setTimeout(r, 200));
+
+  // Lienzo de trabajo: se analiza una copia del fotograma (más compatible que leer el video directo)
+  const work = document.createElement('canvas');
+  work.width = 320; work.height = 240;
+  const wctx = work.getContext('2d', { willReadFrequently: true });
+  const grabFrame = () => { wctx.drawImage(videoEl, 0, 0, work.width, work.height); return work; };
+
+  const statusEl = $('proctorFallbackText');
+  const setDiag = (txt) => { let d = $('faceDiag'); if (!d) { d = document.createElement('div'); d.id = 'faceDiag'; d.style.cssText = 'background:#0f172a;color:#cbd5e1;font-size:10px;padding:3px 8px;text-align:center'; const w = $('proctorWidget'); if (w) w.appendChild(d); } d.textContent = txt; };
+  setDiag('Cargando detector facial...');
+
+  let detectFaces = null;
+  let detectorName = '';
+
+  // 1) MediaPipe en modo IMAGEN con CPU (el modo más estable)
+  const mpUrls = [
+    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs',
+    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm',
+    'https://unpkg.com/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs'
+  ];
+  for (const url of mpUrls) {
+    if (detectFaces) break;
+    try {
+      const vision = await import(url);
+      const wasmBase = url.includes('unpkg') ? 'https://unpkg.com/@mediapipe/tasks-vision@0.10.14/wasm' : 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
+      const fileset = await vision.FilesetResolver.forVisionTasks(wasmBase);
+      faceDetectorInstance = await vision.FaceDetector.createFromOptions(fileset, {
+        baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite', delegate: 'CPU' },
+        runningMode: 'IMAGE', minDetectionConfidence: 0.5
+      });
+      // prueba real de funcionamiento
+      faceDetectorInstance.detect(grabFrame());
+      detectFaces = () => { const r = faceDetectorInstance.detect(grabFrame()); return (r && r.detections) ? r.detections.length : 0; };
+      detectorName = 'IA facial';
+    } catch (err) { console.warn('MediaPipe no disponible desde', url, err); faceDetectorInstance = null; }
   }
+
+  // 2) Detector nativo del navegador
+  if (!detectFaces && 'FaceDetector' in window) {
+    try {
+      const nativeDet = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 5 });
+      await nativeDet.detect(grabFrame());
+      detectFaces = async () => (await nativeDet.detect(grabFrame())).length;
+      detectorName = 'detector nativo';
+    } catch (_) {}
+  }
+
+  // 3) Respaldo sin IA: detecta cámara tapada / imagen oscura o vacía (no detecta "otra persona")
+  if (!detectFaces) {
+    let prev = null;
+    detectFaces = () => {
+      grabFrame(); const d = wctx.getImageData(0, 0, work.width, work.height).data;
+      let sum = 0, sum2 = 0, n = 0, diff = 0; const cur = new Uint8Array(d.length / 16 | 0);
+      for (let i = 0, j = 0; i < d.length; i += 16, j++) { const y = (d[i] * 0.3 + d[i+1] * 0.59 + d[i+2] * 0.11); cur[j] = y; sum += y; sum2 += y*y; n++; if (prev) diff += Math.abs(y - prev[j]); }
+      const mean = sum / n, sd = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
+      const motion = prev ? diff / n : 99; prev = cur;
+      // oscuro o casi uniforme (cámara tapada / sin nadie y sin movimiento)
+      return (mean < 25 || sd < 12 || motion < 0.6) ? 0 : 1;
+    };
+    detectorName = 'modo básico';
+  }
+
+  setDiag('Supervisión: ' + detectorName);
+  if (statusEl) statusEl.style.display = 'none';
+
+  const ABSENT_MS = 10000;  // 10 s sin nadie = 1 infracción
+  const MULTI_MS = 3000;    // 3 s con otra persona = 1 infracción
+  const showWidget = (html) => { const st = $('proctorFallbackText'); if (st) { st.innerHTML = html; st.style.display = 'flex'; } };
+  const hideWidget = () => { const st = $('proctorFallbackText'); if (st) st.style.display = 'none'; };
+  let errorStreak = 0;
+  let lastTickSec = null;
+
+  const registerCameraInfraction = async (kind, detail) => {
+    faceInfractionCount++;
+    if (live) live.faceInfractions = faceInfractionCount;
+    captureProctorSnapshot(`INFRACCIÓN ${faceInfractionCount}/3: ${detail}`, true);
+    showWidget(`<b>${kind === 'multi' ? 'Otra persona detectada' : 'Nadie frente a la cámara'}</b><small>${faceInfractionCount} de 3 infracciones</small>`);
+    hideBigPreWarning();
+    showStudentWarning(faceInfractionCount, kind);
+    if (faceInfractionCount >= 3) {
+      setTimeout(() => finishExam('infraccion_camara', 'El examen se cerró por acumular 3 infracciones de supervisión por cámara. Se calificaron las respuestas registradas hasta ese momento.'), 1500);
+    }
+  };
+
+  faceCheckInterval = setInterval(async () => {
+    if (!live || !live.strict || finalizing || faceDetectionBusy || faceInfractionCount >= 3) return;
+    faceDetectionBusy = true;
+    try {
+      let faceCount;
+      if (videoEl.readyState < 2 || !videoEl.videoWidth) {
+        faceCount = 0; // cámara sin imagen (apagada/tapada) = nadie frente a la cámara
+      } else {
+        try { faceCount = await detectFaces(); errorStreak = 0; }
+        catch (e) { errorStreak++; if (errorStreak < 5) return; faceCount = 0; }
+      }
+      setDiag(`Supervisión: ${detectorName} · rostros: ${faceCount}`);
+      const now = Date.now();
+      if (faceCount >= 2) {
+        faceMissingSince = null; lastTickSec = null;
+        if (multiFaceSince === null) {
+          multiFaceSince = now;
+          captureProctorSnapshot(`EVIDENCIA: se detectó otra persona (${faceCount} rostros) frente a la cámara`, false, true);
+        }
+        if (typeof multiFaceSince === 'number' && now - multiFaceSince >= MULTI_MS) {
+          multiFaceSince = 'cooldown';
+          await registerCameraInfraction('multi', `se detectaron ${faceCount} personas frente a la cámara`);
+        } else if (multiFaceSince !== 'cooldown') {
+          showWidget('<b>¡Hay otra persona!</b><small>Debe alejarse de inmediato</small>');
+          showBigPreWarning('⚠️ ¡HAY OTRA PERSONA A TU LADO! DEBE ALEJARSE DE INMEDIATO');
+          playTickSound();
+        }
+      } else if (faceCount === 1) {
+        multiFaceSince = null; faceMissingSince = null; lastTickSec = null; hideWidget(); hideBigPreWarning();
+      } else {
+        multiFaceSince = null;
+        if (faceMissingSince === null) {
+          faceMissingSince = now;
+          captureProctorSnapshot('EVIDENCIA: dejó de detectarse a la persona frente a la cámara', false, true);
+        }
+        const absentMs = now - faceMissingSince;
+        if (absentMs >= ABSENT_MS) {
+          faceMissingSince = now; lastTickSec = null;
+          await registerCameraInfraction('absent', 'no hay nadie frente a la cámara durante 10 segundos');
+        } else {
+          const secs = Math.ceil((ABSENT_MS - absentMs) / 1000);
+          showWidget(`<b>¡No te vemos!</b><small>Infracción en ${secs} s</small>`);
+          showBigPreWarning(`⚠️ ¡NO TE VEMOS! COLÓCATE FRENTE A LA CÁMARA · INFRACCIÓN EN ${secs} s`);
+          if (secs !== lastTickSec) { lastTickSec = secs; playTickSound(); }
+        }
+      }
+    } finally {
+      faceDetectionBusy = false;
+    }
+  }, 700);
 }
 
 async function initProctorCamera() {
@@ -3522,7 +4246,7 @@ async function initProctorCamera() {
     clearInterval(snapshotInterval);
     snapshotInterval = setInterval(() => {
       if (live) captureProctorSnapshot('Control periódico', false);
-    }, 90000);
+    }, 60000);
 
   } catch (err) {
     if (fallbackEl) fallbackEl.style.display = 'flex';
@@ -3560,16 +4284,8 @@ if($('startExamBtn')) {
 
     // La API de pantalla completa exige activación directa del usuario:
     // debe solicitarse antes del primer await (las consultas Firebase pierden esa activación).
-    let fullscreenRequest = null;
-    try {
-      const fsTarget = document.documentElement;
-      if (!document.fullscreenElement && fsTarget.requestFullscreen) {
-        fullscreenRequest = fsTarget.requestFullscreen();
-        if (fullscreenRequest && typeof fullscreenRequest.catch === 'function') {
-          fullscreenRequest.catch(() => {});
-        }
-      }
-    } catch (_) {}
+    unlockExamAudio();
+    if (!getFullscreenElement()) requestExamFullscreen().catch(() => {});
 
     try {
       const blockSnap = await db.collection(COL_STUDENT_BLOCKS).doc(cedula).get();
@@ -3578,7 +4294,7 @@ if($('startExamBtn')) {
         showMessage('studentMessage', 'Estimado/a estudiante: por el momento no es posible habilitar tu acceso a esta evaluación en línea, debido a que en nuestros registros constan valores de pensiones pendientes. Te invitamos cordialmente a acercarte a Secretaría de la institución, donde podrán brindarte información y orientación para regularizar tu situación. Agradecemos tu comprensión.', 'red');
         startBtn.disabled = false;
         startBtn.textContent = 'Comenzar examen en pantalla completa →';
-        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        exitExamFullscreen();
         return;
       }
       const existingSnap = await db.collection(COL_ATTEMPTS).where('examId', '==', exam.id).where('cedula', '==', cedula).get();
@@ -3586,14 +4302,14 @@ if($('startExamBtn')) {
         showMessage('studentMessage', 'Ya registras un intento en la nube para esta evaluación.');
         startBtn.disabled = false;
         startBtn.textContent = 'Comenzar examen en pantalla completa →';
-        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        exitExamFullscreen();
         return;
       }
     } catch(e) {
       showMessage('studentMessage', 'No fue posible verificar tu autorización para ingresar al examen. Por favor, inténtalo nuevamente en unos minutos o solicita ayuda en Secretaría.', 'red');
       startBtn.disabled = false;
       startBtn.textContent = 'Comenzar examen en pantalla completa →';
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      exitExamFullscreen();
       return;
     }
 
@@ -3652,7 +4368,7 @@ if($('startExamBtn')) {
       showMessage('studentMessage', 'Error al registrar inicio en la nube: ' + e.message);
       startBtn.disabled = false;
       startBtn.textContent = 'Comenzar examen en pantalla completa →';
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      exitExamFullscreen();
       return;
     }
 
@@ -3665,10 +4381,41 @@ if($('startExamBtn')) {
     
     initProctorCamera();
 
-    // La solicitud ya se realizó desde el clic inicial, antes de consultar Firebase.
-    // Si el navegador no permite fullscreen, el examen sigue disponible en ventana normal.
-    setTimeout(()=>{ if(live) live.strict = Boolean(document.fullscreenElement); }, 750);
-    renderLiveQuestion(); startTimer();
+    // El examen SOLO comienza en pantalla completa. Si el navegador no la activó
+    // con el primer clic, se muestra una compuerta que obliga a activarla.
+    const beginStrictExam = () => {
+      if (!live) return;
+      live.strict = true;
+      live.questionDeadline = Date.now() + live.exam.seconds * 1000;
+      captureProctorSnapshot('Inicio en pantalla completa', false);
+      renderLiveQuestion(); startTimer();
+    };
+    const isMathUpload = Boolean(exam.mathWorkUpload) && normCompare(exam.subject).includes('matematic');
+    const mathNoticeHtml = isMathUpload ? `<div class="notice good" style="margin:12px 0">🧮 <b>Matemáticas:</b> al terminar la prueba deberás subir <b>fotos o un PDF</b> de los procedimientos realizados en tu hoja. Tendrás <b>5 minutos</b> para subirlos. Durante esos 5 minutos <b>sí puedes minimizar o salir de pantalla completa</b> para buscar tus archivos sin que cuente como infracción.</div>` : '';
+    const showFullscreenGate = (msg) => {
+      $('examQuestionArea').innerHTML = `
+        <span class="tag warn">Pantalla completa obligatoria</span>
+        <h2 style="margin-top:14px">Antes de comenzar, lee estas reglas</h2>
+        <p class="hint" style="font-size:15px;line-height:1.6">La evaluación solo puede rendirse en pantalla completa. Una vez iniciada, <b>salir de pantalla completa, minimizar, cambiar de pestaña o cerrar la ventana</b> se registrará como infracción, se tomará una captura de evidencia y el examen terminará con <b>0/10</b>.</p>
+        <div class="notice" style="margin:12px 0">📸 <b>Cámara:</b> si la cámara no detecta a nadie durante <b>10 segundos</b>, o si <b>otra persona se pone a tu lado</b>, se registra <b>1 infracción</b> y se te avisará en pantalla. Con <b>3 infracciones</b> el examen se cierra automáticamente y se califica con lo que hayas respondido hasta ese momento.</div>
+        ${mathNoticeHtml}
+        ${msg ? `<div class="notice red">${esc(msg)}</div>` : ''}
+        <button class="btn topgap" id="enterFullscreenBtn">He leído las reglas · Iniciar en pantalla completa →</button>`;
+      $('enterFullscreenBtn').onclick = () => {
+        unlockExamAudio();
+        if (getFullscreenElement()) { beginStrictExam(); return; }
+        requestExamFullscreen().then(() => {
+          setTimeout(() => {
+            if (getFullscreenElement()) beginStrictExam();
+            else showFullscreenGate('Tu navegador no activó la pantalla completa. Usa Chrome, Edge o Firefox actualizado e inténtalo de nuevo.');
+          }, 300);
+        }).catch(() => showFullscreenGate('No fue posible activar la pantalla completa. Usa Chrome, Edge o Firefox actualizado e inténtalo de nuevo.'));
+      };
+    };
+    setTimeout(() => {
+      if (!live) return;
+      showFullscreenGate('');
+    }, 400);
   };
 }
 
@@ -4094,7 +4841,7 @@ function renderLiveQuestion(){
   } else {
     document.querySelectorAll('[data-pick]').forEach(l=>l.onclick=()=>{ans.option=Number(l.dataset.pick); renderLiveQuestion();});
   }
-  $('nextBtn').onclick = () => nextQuestion(false);
+  $('nextBtn').onclick = () => { if (finalizing) return; nextQuestion(false); };
 }
 
 function startTimer(){
@@ -4119,15 +4866,22 @@ function nextQuestion(){
 
 async function finishExam(statusName, reason){
   if(!live || finalizing) return; finalizing = true; live.strict = false; clearInterval(interval);
+  clearTimeout(snapshotSyncTimer);
+  hideBigPreWarning();
+  const nb = $('nextBtn'); if (nb) { nb.disabled = true; nb.textContent = 'Enviando...'; }
   
+  const cameraClose = statusName === 'infraccion_camara';
+  if (statusName === 'infraccion' || statusName === 'infraccion_camara') playErrorSound(true);
   if (statusName === 'infraccion') {
     captureProctorSnapshot(`INFRACCIÓN: ${reason}`, true);
+  } else if (cameraClose) {
+    // la evidencia ya se tomó en cada infracción
   } else {
     captureProctorSnapshot('Fin de evaluación', false);
   }
   const finalSnapshots = Array.isArray(live.snapshots) ? live.snapshots : [];
 
-  stopProctorCamera();
+  try { stopProctorCamera(); } catch (_) {}
   const s = live; live = null;
 
   $('examQuestionArea').innerHTML = `<div class="empty"><h3>Enviando evaluación y evidencia a la nube...</h3><p class="hint">Evaluando tus respuestas...</p></div>`;
@@ -4135,6 +4889,7 @@ async function finishExam(statusName, reason){
   let earnedPoints = 0; const details = []; let hasManualPending = false;
   for(let i=0; i<s.exam.questions.length; i++){
     const q = s.exam.questions[i], ans = s.answers[i]||{}, qType = q.type||'multiple';
+    try {
     if(statusName === 'infraccion'){
       details.push({ type:qType, pointsEarned:0, aiFeedback:'Anulado por infracción.' });
     } else if(qType === 'open'){
@@ -4215,18 +4970,24 @@ async function finishExam(statusName, reason){
       const pts = ans.option === q.correct ? 1 : 0; earnedPoints += pts;
       details.push({ type:'multiple', selectedOption:ans.option, pointsEarned:pts });
     }
+    } catch (qErr) {
+      console.error('Error al calificar la pregunta', i + 1, qErr);
+      details.push({ type:qType, pointsEarned:0, aiFeedback:'Pendiente de revisión docente (error de calificación automática).' });
+      hasManualPending = true;
+    }
   }
 
   const score = statusName === 'infraccion' ? 0 : (s.exam.questions.length ? Number(((earnedPoints/s.exam.questions.length)*10).toFixed(2)) : 0);
-  const finalStatus = statusName === 'infraccion' ? 'infraccion' : (hasManualPending ? 'pendiente_revision' : 'finalizado');
+  const finalStatus = (statusName === 'infraccion' || cameraClose) ? 'infraccion' : (hasManualPending ? 'pendiente_revision' : 'finalizado');
 
   // No mostrar "enviado" si Firebase no está disponible o rechaza la escritura.
   try {
     if (!cloudReady || !db) throw new Error('No hay conexión activa con la nube. Verifica tu internet e inténtalo nuevamente.');
+    const cleanDetails = JSON.parse(JSON.stringify(details, (k, v) => v === undefined ? null : v));
     await db.collection(COL_ATTEMPTS).doc(s.attemptId).set({
       id: s.attemptId, examId: s.exam.id, examTitle: s.exam.title, subject: s.exam.subject, teacher: s.exam.teacher,
       studentName: s.studentName, cedula: s.cedula, level: s.level, parallel: s.parallel, score, published: false, status: finalStatus,
-      reason, startedAt: s.startedAt, finishedAt: Date.now(), details, proctorSnapshots: finalSnapshots, faceInfractions: Number(s.faceInfractions || faceInfractionCount || 0)
+      reason: reason || '', startedAt: s.startedAt, finishedAt: Date.now(), details: cleanDetails, proctorSnapshots: finalSnapshots, faceInfractions: Number(s.faceInfractions || faceInfractionCount || 0)
     }, { merge: true });
   } catch (saveError) {
     console.error('Error al guardar el intento en Firebase:', saveError);
@@ -4237,22 +4998,34 @@ async function finishExam(statusName, reason){
       <div class="notice red">${esc(saveError && saveError.message ? saveError.message : 'Error de conexión con la nube.')}</div>
       <button class="btn topgap" id="retryFinishUploadBtn">Reintentar envío a la nube</button>
     `;
-    $('retryFinishUploadBtn').onclick = () => {
-      live = s;
-      finalizing = false;
-      finishExam(statusName, reason);
+    $('retryFinishUploadBtn').onclick = async () => {
+      const b = $('retryFinishUploadBtn'); b.disabled = true; b.textContent = 'Reintentando...';
+      try {
+        await db.collection(COL_ATTEMPTS).doc(s.attemptId).set({
+          id: s.attemptId, examId: s.exam.id, examTitle: s.exam.title, subject: s.exam.subject, teacher: s.exam.teacher,
+          studentName: s.studentName, cedula: s.cedula, level: s.level, parallel: s.parallel, score, published: false, status: finalStatus,
+          reason: reason || '', startedAt: s.startedAt, finishedAt: Date.now(),
+          details: JSON.parse(JSON.stringify(details, (k, v) => v === undefined ? null : v)),
+          proctorSnapshots: finalSnapshots, faceInfractions: Number(s.faceInfractions || 0)
+        }, { merge: true });
+        finalizing = false;
+        $('examQuestionArea').innerHTML = `<span class="tag good">Examen enviado exitosamente</span><h2 style="margin-top:14px">¡Tus respuestas han sido enviadas a la nube!</h2><button class="btn topgap" id="exitExamBtn">Volver al inicio</button>`;
+        $('exitExamBtn').onclick = async () => { await exitExamFullscreen(); $('examScreen').classList.add('hidden'); $('topBar').classList.remove('hidden'); $('mainApp').classList.remove('hidden'); };
+      } catch (err) { b.disabled = false; b.textContent = 'Reintentar envío a la nube'; }
     };
     return;
   }
 
-  const canUploadMathWork = statusName !== 'infraccion' &&
+  const canUploadMathWork = statusName !== 'infraccion' && !cameraClose &&
     Boolean(s.exam.mathWorkUpload) && normCompare(s.exam.subject).includes('matematic');
 
   if (canUploadMathWork) {
+    const fw = $('faceWarningBox'); if (fw) fw.style.display = 'none';
     $('examQuestionArea').innerHTML = `
       <span class="tag good">Examen terminado</span>
       <h2 style="margin-top:14px">Adjunta el desarrollo de tus ejercicios</h2>
       <p class="hint" style="font-size:15px;line-height:1.6">El docente habilitó un plazo de <b>5 minutos</b> para subir fotografías claras de tu hoja de trabajo o un archivo PDF. Puedes seleccionar varios archivos.</p>
+      <div class="notice good" style="margin:14px 0">En esta etapa <b>sí puedes minimizar la ventana o salir de pantalla completa</b> para buscar tus archivos; no cuenta como infracción.</div>
       <div class="notice" style="margin:14px 0">Formatos permitidos: JPG, PNG y PDF. Tamaño máximo: 10 MB por archivo.</div>
       <div class="timer-box" style="display:inline-block;margin-bottom:14px"><small>TIEMPO PARA ADJUNTAR</small><strong id="mathUploadCountdown">05:00</strong></div>
       <label class="field"><span>Fotografías o documento PDF de los ejercicios</span><input id="mathWorkFiles" type="file" accept="image/jpeg,image/png,application/pdf" multiple></label>
@@ -4283,7 +5056,7 @@ async function finishExam(statusName, reason){
     }, 1000);
     const closeUploadScreen = async () => {
       uploadClosed = true; clearInterval(uploadTimer);
-      if (document.fullscreenElement) try { await document.exitFullscreen(); } catch(_) {}
+      await exitExamFullscreen();
       $('examScreen').classList.add('hidden'); $('topBar').classList.remove('hidden'); $('mainApp').classList.remove('hidden');
     };
     $('skipMathWorkBtn').onclick = closeUploadScreen;
@@ -4320,6 +5093,17 @@ async function finishExam(statusName, reason){
   }
 
   finalizing = false;
+  if (cameraClose) {
+    const fw = $('faceWarningBox'); if (fw) fw.style.display = 'none';
+    $('examQuestionArea').innerHTML = `
+      <span class="tag bad">Examen cerrado por 3 infracciones de cámara</span>
+      <h2 style="margin-top:14px">Tu evaluación fue cerrada y enviada</h2>
+      <p class="hint" style="font-size:15px;line-height:1.6">${esc(reason)}</p>
+      <div class="notice red" style="margin-top:16px">Se guardaron las fotografías de evidencia de cada infracción. Tu nota corresponde a las preguntas respondidas hasta el cierre y quedará disponible en <b>"Mis calificaciones"</b> cuando el docente la publique.</div>
+      <button class="btn topgap" id="exitExamBtn">Volver al inicio</button>`;
+    $('exitExamBtn').onclick = async () => { await exitExamFullscreen(); $('examScreen').classList.add('hidden'); $('topBar').classList.remove('hidden'); $('mainApp').classList.remove('hidden'); };
+    return;
+  }
   $('examQuestionArea').innerHTML = `
     <span class="tag ${statusName==='infraccion'?'bad':'good'}">${statusName==='infraccion'?'Anulado por infracción':'Examen enviado exitosamente'}</span>
     <h2 style="margin-top:14px">${statusName==='infraccion'?'Evaluación anulada (0.00 / 10)':'¡Tus respuestas han sido enviadas a la nube!'}</h2>
@@ -4332,15 +5116,37 @@ async function finishExam(statusName, reason){
     <button class="btn topgap" id="exitExamBtn">Volver al inicio</button>
   `;
   $('exitExamBtn').onclick = async () => {
-    if(document.fullscreenElement) try{ await document.exitFullscreen(); } catch(_){}
+    await exitExamFullscreen();
     $('examScreen').classList.add('hidden'); $('topBar').classList.remove('hidden'); $('mainApp').classList.remove('hidden');
   };
 }
 
-document.addEventListener('visibilitychange', () => { if(live && live.strict && document.hidden) finishExam('infraccion','Cambio o minimización de pestaña detectado.'); });
+document.addEventListener('visibilitychange', () => { if(live && live.strict && document.hidden) finishExam('infraccion','Cambio o minimización de pestaña/ventana detectado.'); });
 window.addEventListener('blur', () => { if(live && live.strict) finishExam('infraccion','Pérdida de foco o salida de la ventana del examen.'); });
-document.addEventListener('fullscreenchange', () => { if(live && live.strict && !document.fullscreenElement) finishExam('infraccion','Salida del modo pantalla completa.'); });
-window.addEventListener('beforeunload', e => { if(live){ e.preventDefault(); e.returnValue = ''; } });
+const onFsChange = () => { if(live && live.strict && !getFullscreenElement()) finishExam('infraccion','Salida del modo pantalla completa.'); };
+document.addEventListener('fullscreenchange', onFsChange);
+document.addEventListener('webkitfullscreenchange', onFsChange);
+// Si el estudiante cierra o recarga la ventana: se registra la infracción en la nube con la evidencia disponible.
+const registerCloseInfraction = () => {
+  if(!live || !live.strict || finalizing || !cloudReady || !db) return;
+  try { captureProctorSnapshot('INFRACCIÓN: cierre o recarga de la ventana del examen', true); } catch(_){}
+  const s = live;
+  db.collection(COL_ATTEMPTS).doc(s.attemptId).set({
+    status: 'infraccion', score: 0, published: false,
+    reason: 'Cierre o recarga de la ventana durante el examen.',
+    finishedAt: Date.now(), proctorSnapshots: Array.isArray(s.snapshots) ? s.snapshots : [],
+    faceInfractions: Number(s.faceInfractions || 0)
+  }, { merge: true }).catch(()=>{});
+};
+window.addEventListener('pagehide', registerCloseInfraction);
+window.addEventListener('beforeunload', e => { if(live){ registerCloseInfraction(); e.preventDefault(); e.returnValue = ''; } });
+// Bloquear atajos comunes durante el examen (F5, Ctrl+R, Ctrl+W, clic derecho)
+document.addEventListener('keydown', e => {
+  if(!live || !live.strict) return;
+  const k = (e.key || '').toLowerCase();
+  if (k === 'f5' || ((e.ctrlKey || e.metaKey) && ['r','w','t','n','p','u'].includes(k))) { e.preventDefault(); }
+});
+document.addEventListener('contextmenu', e => { if(live && live.strict) e.preventDefault(); });
 
 // ==========================================
 // 8. ARRANQUE INICIAL DE LA APLICACIÓN
@@ -4357,5 +5163,5 @@ if (document.readyState === 'loading') {
   bootApp();
 }
 </script>
-</body>
-</html>
+
+</body></html>
