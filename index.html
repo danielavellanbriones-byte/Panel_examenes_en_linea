@@ -3558,6 +3558,19 @@ if($('startExamBtn')) {
     startBtn.disabled = true;
     startBtn.textContent = 'Verificando ingreso...';
 
+    // La API de pantalla completa exige activación directa del usuario:
+    // debe solicitarse antes del primer await (las consultas Firebase pierden esa activación).
+    let fullscreenRequest = null;
+    try {
+      const fsTarget = document.documentElement;
+      if (!document.fullscreenElement && fsTarget.requestFullscreen) {
+        fullscreenRequest = fsTarget.requestFullscreen();
+        if (fullscreenRequest && typeof fullscreenRequest.catch === 'function') {
+          fullscreenRequest.catch(() => {});
+        }
+      }
+    } catch (_) {}
+
     try {
       const blockSnap = await db.collection(COL_STUDENT_BLOCKS).doc(cedula).get();
       const blockData = blockSnap.exists ? blockSnap.data() : null;
@@ -3565,6 +3578,7 @@ if($('startExamBtn')) {
         showMessage('studentMessage', 'Estimado/a estudiante: por el momento no es posible habilitar tu acceso a esta evaluación en línea, debido a que en nuestros registros constan valores de pensiones pendientes. Te invitamos cordialmente a acercarte a Secretaría de la institución, donde podrán brindarte información y orientación para regularizar tu situación. Agradecemos tu comprensión.', 'red');
         startBtn.disabled = false;
         startBtn.textContent = 'Comenzar examen en pantalla completa →';
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         return;
       }
       const existingSnap = await db.collection(COL_ATTEMPTS).where('examId', '==', exam.id).where('cedula', '==', cedula).get();
@@ -3572,12 +3586,14 @@ if($('startExamBtn')) {
         showMessage('studentMessage', 'Ya registras un intento en la nube para esta evaluación.');
         startBtn.disabled = false;
         startBtn.textContent = 'Comenzar examen en pantalla completa →';
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         return;
       }
     } catch(e) {
       showMessage('studentMessage', 'No fue posible verificar tu autorización para ingresar al examen. Por favor, inténtalo nuevamente en unos minutos o solicita ayuda en Secretaría.', 'red');
       startBtn.disabled = false;
       startBtn.textContent = 'Comenzar examen en pantalla completa →';
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       return;
     }
 
@@ -3636,6 +3652,7 @@ if($('startExamBtn')) {
       showMessage('studentMessage', 'Error al registrar inicio en la nube: ' + e.message);
       startBtn.disabled = false;
       startBtn.textContent = 'Comenzar examen en pantalla completa →';
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       return;
     }
 
@@ -3648,8 +3665,9 @@ if($('startExamBtn')) {
     
     initProctorCamera();
 
-    try { await $('examScreen').requestFullscreen(); } catch(_){}
-    setTimeout(()=>{ if(live) live.strict = true; }, 750);
+    // La solicitud ya se realizó desde el clic inicial, antes de consultar Firebase.
+    // Si el navegador no permite fullscreen, el examen sigue disponible en ventana normal.
+    setTimeout(()=>{ if(live) live.strict = Boolean(document.fullscreenElement); }, 750);
     renderLiveQuestion(); startTimer();
   };
 }
@@ -4202,12 +4220,29 @@ async function finishExam(statusName, reason){
   const score = statusName === 'infraccion' ? 0 : (s.exam.questions.length ? Number(((earnedPoints/s.exam.questions.length)*10).toFixed(2)) : 0);
   const finalStatus = statusName === 'infraccion' ? 'infraccion' : (hasManualPending ? 'pendiente_revision' : 'finalizado');
 
-  if(cloudReady && db){
+  // No mostrar "enviado" si Firebase no está disponible o rechaza la escritura.
+  try {
+    if (!cloudReady || !db) throw new Error('No hay conexión activa con la nube. Verifica tu internet e inténtalo nuevamente.');
     await db.collection(COL_ATTEMPTS).doc(s.attemptId).set({
       id: s.attemptId, examId: s.exam.id, examTitle: s.exam.title, subject: s.exam.subject, teacher: s.exam.teacher,
       studentName: s.studentName, cedula: s.cedula, level: s.level, parallel: s.parallel, score, published: false, status: finalStatus,
       reason, startedAt: s.startedAt, finishedAt: Date.now(), details, proctorSnapshots: finalSnapshots, faceInfractions: Number(s.faceInfractions || faceInfractionCount || 0)
-    });
+    }, { merge: true });
+  } catch (saveError) {
+    console.error('Error al guardar el intento en Firebase:', saveError);
+    $('examQuestionArea').innerHTML = `
+      <span class="tag bad">No se pudo confirmar el envío</span>
+      <h2 style="margin-top:14px">No cierres esta página todavía</h2>
+      <p class="hint" style="font-size:15px;line-height:1.6">Tus respuestas siguen disponibles en esta sesión, pero Firebase no confirmó el guardado. Comprueba tu conexión y pulsa el botón para reintentar.</p>
+      <div class="notice red">${esc(saveError && saveError.message ? saveError.message : 'Error de conexión con la nube.')}</div>
+      <button class="btn topgap" id="retryFinishUploadBtn">Reintentar envío a la nube</button>
+    `;
+    $('retryFinishUploadBtn').onclick = () => {
+      live = s;
+      finalizing = false;
+      finishExam(statusName, reason);
+    };
+    return;
   }
 
   const canUploadMathWork = statusName !== 'infraccion' &&
@@ -4284,6 +4319,7 @@ async function finishExam(statusName, reason){
     return;
   }
 
+  finalizing = false;
   $('examQuestionArea').innerHTML = `
     <span class="tag ${statusName==='infraccion'?'bad':'good'}">${statusName==='infraccion'?'Anulado por infracción':'Examen enviado exitosamente'}</span>
     <h2 style="margin-top:14px">${statusName==='infraccion'?'Evaluación anulada (0.00 / 10)':'¡Tus respuestas han sido enviadas a la nube!'}</h2>
