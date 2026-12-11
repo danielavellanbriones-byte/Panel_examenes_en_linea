@@ -353,6 +353,7 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 
 <!-- KaTeX diferido -->
 </head>
@@ -507,6 +508,10 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
                 <label class="field"><span>Fecha y hora de inicio</span><input id="examStartDateTime" type="datetime-local" required></label>
                 <label class="field"><span>Fecha y hora de cierre</span><input id="examEndDateTime" type="datetime-local" required></label>
                 <label class="field fullspan"><span>Segundos por pregunta</span><input id="examSeconds" type="number" min="5" max="3600" step="1" value="60" required></label>
+                <label class="field fullspan" style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px;border:1px solid #e2e6ee;border-radius:11px;background:#fcfdfe">
+                  <input id="examMathWorkUpload" type="checkbox" style="width:18px;height:18px;accent-color:var(--wine)">
+                  <span>Solicitar desarrollo en hoja al finalizar (solo Matemáticas): habilitar 5 minutos para adjuntar fotos o PDF</span>
+                </label>
               </div>
               <div class="divider" style="margin:5px 0"></div>
               <div class="row between">
@@ -2770,6 +2775,7 @@ if($('examForm')) {
       startDateTime,
       endDateTime,
       seconds,
+      mathWorkUpload: Boolean($('examMathWorkUpload')?.checked) && normCompare(subject).includes('matematic'),
       questions: cleanQuestions,
       createdAt: Date.now(),
       updatedAt: Date.now()
@@ -2821,6 +2827,7 @@ function editExam(id){
   $('examStartDateTime').value = toDatetimeLocalValue(startAt(e));
   $('examEndDateTime').value = toDatetimeLocalValue(endAt(e));
   $('examSeconds').value = e.seconds;
+  if($('examMathWorkUpload')) $('examMathWorkUpload').checked = Boolean(e.mathWorkUpload);
   editingQuestions = JSON.parse(JSON.stringify(e.questions)).map(q => ({
     ...q,
     tfStatements: q.type === 'true_false' ? normalizeTfStatements(q) : [{ text: '', correctBool: true }],
@@ -2947,6 +2954,17 @@ window.openReviewModal = (attemptId) => {
     }).join('');
   }
 
+  const workFiles = Array.isArray(att.mathWorkFiles) ? att.mathWorkFiles : [];
+  let workBox = $('reviewMathWorkFiles');
+  if (!workBox) {
+    workBox = document.createElement('div');
+    workBox.id = 'reviewMathWorkFiles';
+    workBox.className = 'tile';
+    $('reviewProctorSection').insertAdjacentElement('afterend', workBox);
+  }
+  workBox.innerHTML = `<b style="color:var(--wine)">📄 Desarrollo de ejercicios adjuntado</b><div class="stack topgap">${
+    workFiles.length ? workFiles.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name || 'Abrir archivo')}</a>`).join('') : '<span class="hint">El estudiante no adjuntó archivos.</span>'
+  }</div>`;
   $('reviewQuestionsBody').innerHTML = (exam.questions||[]).map((q, idx)=>{
     const detail = (att.details||[])[idx] || {};
     const qType = q.type||'multiple';
@@ -3420,6 +3438,73 @@ function captureProctorSnapshot(label, isInfraction = false) {
   } catch (err) {}
 }
 
+async function initFacePresenceMonitor() {
+  clearInterval(faceCheckInterval);
+  faceMissingSince = null;
+  faceInfractionCount = 0;
+  faceDetectorInstance = null;
+  const videoEl = $('proctorWebcamFeed');
+  if (!videoEl) return;
+  try {
+    // MediaPipe ofrece detección facial en navegadores Chromium modernos.
+    const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+    const fileset = await vision.FilesetResolver.forVisionTasks(
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+    );
+    faceDetectorInstance = await vision.FaceDetector.createFromOptions(fileset, {
+      baseOptions: {
+        modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',
+        delegate: 'CPU'
+      },
+      runningMode: 'VIDEO',
+      minDetectionConfidence: 0.55
+    });
+    if (!live) return;
+    faceCheckInterval = setInterval(async () => {
+      if (!live || !live.strict || faceDetectionBusy || videoEl.readyState < 2) return;
+      faceDetectionBusy = true;
+      try {
+        const result = faceDetectorInstance.detectForVideo(videoEl, performance.now());
+        const found = Boolean(result && result.detections && result.detections.length);
+        if (found) {
+          faceMissingSince = null;
+          const status = $('proctorFallbackText');
+          if (status) status.style.display = 'none';
+        } else {
+          if (faceMissingSince === null) faceMissingSince = Date.now();
+          const absentMs = Date.now() - faceMissingSince;
+          if (absentMs >= 30000) {
+            faceInfractionCount++;
+            await captureProctorSnapshot(`INFRACCIÓN ${faceInfractionCount}/3: rostro no detectado durante más de 30 segundos`, true);
+            if (live) live.faceInfractions = faceInfractionCount;
+            faceMissingSince = Date.now();
+            const status = $('proctorFallbackText');
+            if (status) {
+              status.innerHTML = `<b>Rostro no detectado</b><small>${faceInfractionCount} de 3 infracciones</small>`;
+              status.style.display = 'flex';
+            }
+            if (faceInfractionCount >= 3) {
+              finishExam('infraccion', 'El sistema registró 3 infracciones por ausencia del rostro frente a la cámara.');
+            }
+          }
+        }
+      } catch (err) {
+        // Si la cámara no entrega un fotograma válido, no se atribuye una infracción al estudiante.
+      } finally {
+        faceDetectionBusy = false;
+      }
+    }, 2000);
+  } catch (err) {
+    // No se generan infracciones automáticas si no pudo inicializarse el detector.
+    const status = $('proctorFallbackText');
+    if (status) {
+      status.innerHTML = '<b>Cámara activa</b><small>Detección facial no disponible en este navegador o sin conexión.</small>';
+      status.style.display = 'flex';
+    }
+    console.warn('No fue posible iniciar la detección facial:', err);
+  }
+}
+
 async function initProctorCamera() {
   const videoEl = $('proctorWebcamFeed');
   const fallbackEl = $('proctorFallbackText');
@@ -3428,6 +3513,7 @@ async function initProctorCamera() {
     const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 280, height: 210, facingMode: 'user' }, audio: false });
     videoEl.srcObject = stream;
     if (fallbackEl) fallbackEl.style.display = 'none';
+    initFacePresenceMonitor();
 
     setTimeout(() => {
       if (live) captureProctorSnapshot('Inicio de evaluación', false);
@@ -3445,6 +3531,13 @@ async function initProctorCamera() {
 
 function stopProctorCamera() {
   clearInterval(snapshotInterval);
+  clearInterval(faceCheckInterval);
+  faceCheckInterval = null;
+  if (faceDetectorInstance && faceDetectorInstance.close) {
+    try { faceDetectorInstance.close(); } catch(_) {}
+  }
+  faceDetectorInstance = null;
+  faceMissingSince = null;
   const videoEl = $('proctorWebcamFeed');
   if (videoEl && videoEl.srcObject) {
     videoEl.srcObject.getTracks().forEach(track => track.stop());
@@ -4113,8 +4206,82 @@ async function finishExam(statusName, reason){
     await db.collection(COL_ATTEMPTS).doc(s.attemptId).set({
       id: s.attemptId, examId: s.exam.id, examTitle: s.exam.title, subject: s.exam.subject, teacher: s.exam.teacher,
       studentName: s.studentName, cedula: s.cedula, level: s.level, parallel: s.parallel, score, published: false, status: finalStatus,
-      reason, startedAt: s.startedAt, finishedAt: Date.now(), details, proctorSnapshots: finalSnapshots
+      reason, startedAt: s.startedAt, finishedAt: Date.now(), details, proctorSnapshots: finalSnapshots, faceInfractions: Number(s.faceInfractions || faceInfractionCount || 0)
     });
+  }
+
+  const canUploadMathWork = statusName !== 'infraccion' &&
+    Boolean(s.exam.mathWorkUpload) && normCompare(s.exam.subject).includes('matematic');
+
+  if (canUploadMathWork) {
+    $('examQuestionArea').innerHTML = `
+      <span class="tag good">Examen terminado</span>
+      <h2 style="margin-top:14px">Adjunta el desarrollo de tus ejercicios</h2>
+      <p class="hint" style="font-size:15px;line-height:1.6">El docente habilitó un plazo de <b>5 minutos</b> para subir fotografías claras de tu hoja de trabajo o un archivo PDF. Puedes seleccionar varios archivos.</p>
+      <div class="notice" style="margin:14px 0">Formatos permitidos: JPG, PNG y PDF. Tamaño máximo: 10 MB por archivo.</div>
+      <div class="timer-box" style="display:inline-block;margin-bottom:14px"><small>TIEMPO PARA ADJUNTAR</small><strong id="mathUploadCountdown">05:00</strong></div>
+      <label class="field"><span>Fotografías o documento PDF de los ejercicios</span><input id="mathWorkFiles" type="file" accept="image/jpeg,image/png,application/pdf" multiple></label>
+      <div id="mathUploadStatus" class="hint topgap">Selecciona tus archivos y pulsa “Enviar desarrollo”.</div>
+      <div class="row topgap">
+        <button class="btn" id="uploadMathWorkBtn">Enviar desarrollo</button>
+        <button class="btn outline" id="skipMathWorkBtn">Finalizar sin adjuntar</button>
+      </div>
+    `;
+    let uploadSecondsLeft = 300;
+    let uploadClosed = false;
+    const countdownEl = $('mathUploadCountdown');
+    const uploadTimer = setInterval(() => {
+      if (uploadClosed) { clearInterval(uploadTimer); return; }
+      uploadSecondsLeft--;
+      if (countdownEl) countdownEl.textContent = formatClock(uploadSecondsLeft);
+      if (uploadSecondsLeft <= 0) {
+        uploadClosed = true;
+        clearInterval(uploadTimer);
+        const statusEl = $('mathUploadStatus');
+        if (statusEl) statusEl.textContent = 'El plazo de 5 minutos ha terminado.';
+        const fileInput = $('mathWorkFiles'), uploadBtn = $('uploadMathWorkBtn');
+        if (fileInput) fileInput.disabled = true;
+        if (uploadBtn) uploadBtn.disabled = true;
+        const skipBtn = $('skipMathWorkBtn');
+        if (skipBtn) skipBtn.textContent = 'Volver al inicio';
+      }
+    }, 1000);
+    const closeUploadScreen = async () => {
+      uploadClosed = true; clearInterval(uploadTimer);
+      if (document.fullscreenElement) try { await document.exitFullscreen(); } catch(_) {}
+      $('examScreen').classList.add('hidden'); $('topBar').classList.remove('hidden'); $('mainApp').classList.remove('hidden');
+    };
+    $('skipMathWorkBtn').onclick = closeUploadScreen;
+    $('uploadMathWorkBtn').onclick = async () => {
+      const input = $('mathWorkFiles'), files = Array.from(input.files || []);
+      const statusEl = $('mathUploadStatus'), btn = $('uploadMathWorkBtn');
+      if (!files.length) { statusEl.textContent = 'Selecciona al menos una fotografía o un PDF.'; return; }
+      if (files.some(f => !['image/jpeg','image/png','application/pdf'].includes(f.type) || f.size > 10*1024*1024)) {
+        statusEl.textContent = 'Hay archivos no permitidos o que superan 10 MB. Revisa la selección.'; return;
+      }
+      if (!firebase.storage) { statusEl.textContent = 'El almacenamiento de archivos no está disponible. Contacta al docente.'; return; }
+      btn.disabled = true; statusEl.textContent = 'Subiendo archivos a la nube...';
+      try {
+        const storage = firebase.storage();
+        const uploaded = [];
+        for (const file of files) {
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const path = `desarrollos_matematicas/${s.attemptId}/${Date.now()}_${safeName}`;
+          const ref = storage.ref().child(path);
+          await ref.put(file, { contentType: file.type });
+          uploaded.push({ name: file.name, path, url: await ref.getDownloadURL(), contentType: file.type, size: file.size, uploadedAt: Date.now() });
+        }
+        await db.collection(COL_ATTEMPTS).doc(s.attemptId).update({ mathWorkFiles: uploaded, mathWorkSubmittedAt: Date.now() });
+        statusEl.innerHTML = '<span class="tag good">Desarrollo enviado correctamente a la nube.</span>';
+        input.disabled = true; btn.textContent = 'Archivos enviados';
+        $('skipMathWorkBtn').textContent = 'Volver al inicio';
+        $('skipMathWorkBtn').onclick = closeUploadScreen;
+      } catch (err) {
+        statusEl.textContent = 'No se pudo subir el desarrollo: ' + err.message;
+        btn.disabled = false;
+      }
+    };
+    return;
   }
 
   $('examQuestionArea').innerHTML = `
