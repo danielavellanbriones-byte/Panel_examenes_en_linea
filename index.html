@@ -937,7 +937,7 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
         <div class="stack topgap">
           <div class="notice red"><b>Política de infracciones y cámara:</b> durante el examen, minimizar la ventana, cambiar de pestaña, perder el foco o salir de pantalla completa tomará una <b>captura fotográfica de evidencia</b> y provocará la anulación inmediata con calificación de <b>0/10</b>.</div>
           <div class="tile"><b>📸 Supervisión por cámara web</b><p>El sistema realiza capturas periódicas de seguridad y registra evidencia fotográfica en la nube. Si la cámara no detecta a nadie durante <b>10 segundos</b>, o si <b>otra persona se pone a tu lado</b>, se registra 1 infracción y se te avisará; con <b>3 infracciones</b> el examen se cierra y se califica con lo respondido hasta ese momento.</p></div>
-          <div class="tile"><b>🧮 Exámenes de Matemáticas</b><p>Si el docente lo solicita, al terminar la prueba tendrás <b>5 minutos</b> para subir fotos o un PDF de tus procedimientos. En esa etapa sí puedes minimizar la pantalla.</p></div>
+          <div class="tile"><b>🧮 Exámenes de Matemáticas</b><p>Si el docente lo solicita, al terminar la prueba tendrás <b>10 minutos</b> para subir fotos o un PDF de tus procedimientos. En esa etapa sí puedes minimizar la pantalla.</p></div>
           <div class="tile"><b>⏱ Publicación de calificaciones</b><p>Al terminar la prueba, tu nota se guarda en la nube. Podrás consultarla haciendo clic en <b>"Mis calificaciones"</b> una vez que el docente las haya publicado oficialmente.</p></div>
           <div class="tile"><b>🧩 Actividades Interactivas y Ecuaciones</b><p>Los exámenes incluyen crucigramas, sopas de letras, unir con líneas, completar frases, verdadero o falso múltiple, gráficos para etiquetar partes y renderizado matemático.</p></div>
         </div>
@@ -1022,7 +1022,7 @@ math-field:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(101,2
                 <label class="field fullspan"><span>Segundos por pregunta</span><input id="examSeconds" type="number" min="5" max="3600" step="1" value="60" required=""></label>
                 <label class="field fullspan" style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px;border:1px solid #e2e6ee;border-radius:11px;background:#fcfdfe">
                   <input id="examMathWorkUpload" type="checkbox" style="width:18px;height:18px;accent-color:var(--wine)">
-                  <span>Solicitar desarrollo en hoja al finalizar (solo Matemáticas): habilitar 5 minutos para adjuntar fotos o PDF</span>
+                  <span>Solicitar desarrollo en hoja al finalizar (solo Matemáticas): habilitar 10 minutos para adjuntar fotos o PDF</span>
                 </label>
               </div>
               <div class="divider" style="margin:5px 0"></div>
@@ -1502,6 +1502,13 @@ function showBigPreWarning(html){
 function hideBigPreWarning(){ const bar = $('bigPreWarning'); if (bar) bar.style.display = 'none'; }
 
 // Utilidades de pantalla completa compatibles con Chrome, Edge, Firefox y Safari
+function isMobileDevice(){
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+}
+function fullscreenSupported(){
+  const el = document.documentElement;
+  return !!(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen) && (document.fullscreenEnabled !== false || document.webkitFullscreenEnabled);
+}
 function getFullscreenElement(){
   return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
 }
@@ -3513,7 +3520,7 @@ function renderResults(){
     const snapsCount = Array.isArray(a.proctorSnapshots) ? a.proctorSnapshots.length : 0;
     const hasInf = a.status === 'infraccion';
     return `<tr>
-      <td><b>${esc(a.studentName)}</b></td>
+      <td><b>${esc(a.studentName)}</b>${a.device ? (a.device.mobile ? ' <span title="Rendido desde celular">📱</span>' : ' <span title="Rendido desde computadora">💻</span>') : ''}</td>
       <td>${esc(a.cedula)}</td>
       <td>${esc(a.subject)}<br><small class="hint">${esc(a.examTitle)}</small></td>
       <td><span class="tag ${hasInf?'bad':snapsCount>0?'good':''}">📸 ${snapsCount} foto(s)</span></td>
@@ -3597,6 +3604,12 @@ window.openReviewModal = (attemptId) => {
     }).join('');
   }
 
+  const dev = att.device;
+  let devBox = $('reviewDeviceInfo');
+  if (!devBox) { devBox = document.createElement('div'); devBox.id = 'reviewDeviceInfo'; devBox.className = 'tile'; $('reviewProctorSection').insertAdjacentElement('afterend', devBox); }
+  devBox.innerHTML = dev
+    ? `<b style="color:var(--wine)">${dev.mobile ? '📱 Rendido desde celular' : '💻 Rendido desde computadora'}</b><div class="hint topgap">Modo: ${esc(dev.mode || '')}</div>`
+    : '<b style="color:var(--wine)">Dispositivo</b><div class="hint topgap">Sin registro (intento anterior a esta función).</div>';
   const workFiles = Array.isArray(att.mathWorkFiles) ? att.mathWorkFiles : [];
   let workBox = $('reviewMathWorkFiles');
   if (!workBox) {
@@ -3606,8 +3619,26 @@ window.openReviewModal = (attemptId) => {
     $('reviewProctorSection').insertAdjacentElement('afterend', workBox);
   }
   workBox.innerHTML = `<b style="color:var(--wine)">📄 Desarrollo de ejercicios adjuntado</b><div class="stack topgap">${
-    workFiles.length ? workFiles.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name || 'Abrir archivo')}</a>`).join('') : '<span class="hint">El estudiante no adjuntó archivos.</span>'
+    workFiles.length ? workFiles.map((f, i) => f.url
+      ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name || 'Abrir archivo')}</a>`
+      : `<div id="mwf_${i}"><span class="hint">Cargando ${esc(f.name || 'archivo')}...</span></div>`).join('') : '<span class="hint">El estudiante no adjuntó archivos.</span>'
   }</div>`;
+  workFiles.forEach((f, i) => {
+    if (f.url || !f.fileDocId) return;
+    db.collection(COL_ATTEMPTS).doc(att.id || att.attemptId).collection('mathWorkFiles').doc(f.fileDocId).get().then(d => {
+      const box = document.getElementById('mwf_' + i); if (!box) return;
+      const data = d.exists ? d.data().data : '';
+      if (!data) { box.innerHTML = '<span class="hint">Archivo no disponible.</span>'; return; }
+      const open = () => { const w = window.open(); if (w) w.document.write(f.contentType === 'application/pdf' ? `<iframe src="${data}" style="border:0;width:100%;height:100vh"></iframe>` : `<img src="${data}" style="max-width:100%">`); };
+      if ((f.contentType || '').startsWith('image/')) {
+        box.innerHTML = `<div class="hint">${esc(f.name)}</div><img src="${data}" style="max-width:100%;border-radius:8px;cursor:zoom-in;margin-top:4px">`;
+        box.querySelector('img').onclick = open;
+      } else {
+        box.innerHTML = `<a href="#">${esc(f.name)} (PDF)</a>`;
+        box.querySelector('a').onclick = (e) => { e.preventDefault(); open(); };
+      }
+    }).catch(err => { const box = document.getElementById('mwf_' + i); if (box) box.innerHTML = '<span class="hint">Error al cargar: ' + esc(err.message) + '</span>'; });
+  });
   $('reviewQuestionsBody').innerHTML = (exam.questions||[]).map((q, idx)=>{
     const detail = (att.details||[])[idx] || {};
     const qType = q.type||'multiple';
@@ -4388,10 +4419,15 @@ if($('startExamBtn')) {
       live.strict = true;
       live.questionDeadline = Date.now() + live.exam.seconds * 1000;
       captureProctorSnapshot('Inicio en pantalla completa', false);
+      try {
+        const mobile = isMobileDevice();
+        live.device = { mobile, mode: live.noFs ? 'celular (sin pantalla completa)' : 'pantalla completa', userAgent: navigator.userAgent };
+        if (cloudReady && db && live.attemptId) db.collection(COL_ATTEMPTS).doc(live.attemptId).set({ device: live.device }, { merge: true }).catch(()=>{});
+      } catch(_){}
       renderLiveQuestion(); startTimer();
     };
     const isMathUpload = Boolean(exam.mathWorkUpload) && normCompare(exam.subject).includes('matematic');
-    const mathNoticeHtml = isMathUpload ? `<div class="notice good" style="margin:12px 0">🧮 <b>Matemáticas:</b> al terminar la prueba deberás subir <b>fotos o un PDF</b> de los procedimientos realizados en tu hoja. Tendrás <b>5 minutos</b> para subirlos. Durante esos 5 minutos <b>sí puedes minimizar o salir de pantalla completa</b> para buscar tus archivos sin que cuente como infracción.</div>` : '';
+    const mathNoticeHtml = isMathUpload ? `<div class="notice good" style="margin:12px 0">🧮 <b>Matemáticas:</b> al terminar la prueba deberás subir <b>fotos o un PDF</b> de los procedimientos realizados en tu hoja. Tendrás <b>10 minutos</b> para subirlos. Durante esos 10 minutos <b>sí puedes minimizar o salir de pantalla completa</b> para buscar tus archivos sin que cuente como infracción.</div>` : '';
     const showFullscreenGate = (msg) => {
       $('examQuestionArea').innerHTML = `
         <span class="tag warn">Pantalla completa obligatoria</span>
@@ -4404,12 +4440,21 @@ if($('startExamBtn')) {
       $('enterFullscreenBtn').onclick = () => {
         unlockExamAudio();
         if (getFullscreenElement()) { beginStrictExam(); return; }
+        // En celulares (sobre todo iPhone/Safari) la pantalla completa no está disponible:
+        // se inicia en "modo móvil", que vigila cambios de app/pestaña en lugar de la pantalla completa.
+        const startMobileMode = () => {
+          if (!isMobileDevice()) return false;
+          live.noFs = true;
+          beginStrictExam();
+          return true;
+        };
+        if (!fullscreenSupported() && startMobileMode()) return;
         requestExamFullscreen().then(() => {
           setTimeout(() => {
             if (getFullscreenElement()) beginStrictExam();
-            else showFullscreenGate('Tu navegador no activó la pantalla completa. Usa Chrome, Edge o Firefox actualizado e inténtalo de nuevo.');
+            else if (!startMobileMode()) showFullscreenGate('Tu navegador no activó la pantalla completa. Usa Chrome, Edge o Firefox actualizado e inténtalo de nuevo.');
           }, 300);
-        }).catch(() => showFullscreenGate('No fue posible activar la pantalla completa. Usa Chrome, Edge o Firefox actualizado e inténtalo de nuevo.'));
+        }).catch(() => { if (!startMobileMode()) showFullscreenGate('No fue posible activar la pantalla completa. Usa Chrome, Edge o Firefox actualizado e inténtalo de nuevo.'); });
       };
     };
     setTimeout(() => {
@@ -5024,10 +5069,10 @@ async function finishExam(statusName, reason){
     $('examQuestionArea').innerHTML = `
       <span class="tag good">Examen terminado</span>
       <h2 style="margin-top:14px">Adjunta el desarrollo de tus ejercicios</h2>
-      <p class="hint" style="font-size:15px;line-height:1.6">El docente habilitó un plazo de <b>5 minutos</b> para subir fotografías claras de tu hoja de trabajo o un archivo PDF. Puedes seleccionar varios archivos.</p>
+      <p class="hint" style="font-size:15px;line-height:1.6">El docente habilitó un plazo de <b>10 minutos</b> para subir fotografías claras de tu hoja de trabajo o un archivo PDF. Puedes seleccionar varios archivos.</p>
       <div class="notice good" style="margin:14px 0">En esta etapa <b>sí puedes minimizar la ventana o salir de pantalla completa</b> para buscar tus archivos; no cuenta como infracción.</div>
       <div class="notice" style="margin:14px 0">Formatos permitidos: JPG, PNG y PDF. Tamaño máximo: 10 MB por archivo.</div>
-      <div class="timer-box" style="display:inline-block;margin-bottom:14px"><small>TIEMPO PARA ADJUNTAR</small><strong id="mathUploadCountdown">05:00</strong></div>
+      <div class="timer-box" style="display:inline-block;margin-bottom:14px"><small>TIEMPO PARA ADJUNTAR</small><strong id="mathUploadCountdown">10:00</strong></div>
       <label class="field"><span>Fotografías o documento PDF de los ejercicios</span><input id="mathWorkFiles" type="file" accept="image/jpeg,image/png,application/pdf" multiple></label>
       <div id="mathUploadStatus" class="hint topgap">Selecciona tus archivos y pulsa “Enviar desarrollo”.</div>
       <div class="row topgap">
@@ -5035,7 +5080,7 @@ async function finishExam(statusName, reason){
         <button class="btn outline" id="skipMathWorkBtn">Finalizar sin adjuntar</button>
       </div>
     `;
-    let uploadSecondsLeft = 300;
+    let uploadSecondsLeft = 600;
     let uploadClosed = false;
     const countdownEl = $('mathUploadCountdown');
     const uploadTimer = setInterval(() => {
@@ -5046,7 +5091,7 @@ async function finishExam(statusName, reason){
         uploadClosed = true;
         clearInterval(uploadTimer);
         const statusEl = $('mathUploadStatus');
-        if (statusEl) statusEl.textContent = 'El plazo de 5 minutos ha terminado.';
+        if (statusEl) statusEl.textContent = 'El plazo de 10 minutos ha terminado.';
         const fileInput = $('mathWorkFiles'), uploadBtn = $('uploadMathWorkBtn');
         if (fileInput) fileInput.disabled = true;
         if (uploadBtn) uploadBtn.disabled = true;
@@ -5067,17 +5112,43 @@ async function finishExam(statusName, reason){
       if (files.some(f => !['image/jpeg','image/png','application/pdf'].includes(f.type) || f.size > 10*1024*1024)) {
         statusEl.textContent = 'Hay archivos no permitidos o que superan 10 MB. Revisa la selección.'; return;
       }
-      if (!firebase.storage) { statusEl.textContent = 'El almacenamiento de archivos no está disponible. Contacta al docente.'; return; }
-      btn.disabled = true; statusEl.textContent = 'Subiendo archivos a la nube...';
+      btn.disabled = true; statusEl.textContent = 'Preparando archivos...';
+      // Comprime imagenes a JPEG (max 1400px) para que quepan en Firestore (<1 MB por documento)
+      const compressImage = (file) => new Promise((resolve, reject) => {
+        const img = new Image(); const url = URL.createObjectURL(file);
+        img.onload = () => {
+          let w = img.width, h = img.height, max = 1400;
+          if (w > max || h > max) { const r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          let q = 0.8, data = c.toDataURL('image/jpeg', q);
+          while (data.length > 900000 && q > 0.3) { q -= 0.1; data = c.toDataURL('image/jpeg', q); }
+          if (data.length > 900000) { const c2 = document.createElement('canvas'); c2.width = Math.round(w/2); c2.height = Math.round(h/2); c2.getContext('2d').drawImage(c, 0, 0, c2.width, c2.height); data = c2.toDataURL('image/jpeg', 0.6); }
+          resolve(data);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('No se pudo leer la imagen ' + file.name)); };
+        img.src = url;
+      });
+      const readAsDataURL = (file) => new Promise((resolve, reject) => {
+        const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = () => reject(new Error('No se pudo leer ' + file.name)); fr.readAsDataURL(file);
+      });
       try {
-        const storage = firebase.storage();
         const uploaded = [];
+        let i = 0;
         for (const file of files) {
-          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-          const path = `desarrollos_matematicas/${s.attemptId}/${Date.now()}_${safeName}`;
-          const ref = storage.ref().child(path);
-          await ref.put(file, { contentType: file.type });
-          uploaded.push({ name: file.name, path, url: await ref.getDownloadURL(), contentType: file.type, size: file.size, uploadedAt: Date.now() });
+          i++; statusEl.textContent = `Subiendo archivo ${i} de ${files.length}...`;
+          let dataUrl, contentType = file.type;
+          if (file.type === 'application/pdf') {
+            if (file.size > 700 * 1024) throw new Error(`El PDF "${file.name}" pesa más de 700 KB. Envía fotografías (JPG/PNG) en su lugar.`);
+            dataUrl = await readAsDataURL(file);
+          } else {
+            dataUrl = await compressImage(file); contentType = 'image/jpeg';
+          }
+          const docRef = await db.collection(COL_ATTEMPTS).doc(s.attemptId).collection('mathWorkFiles').add({
+            name: file.name, contentType, size: file.size, data: dataUrl, uploadedAt: Date.now()
+          });
+          uploaded.push({ name: file.name, fileDocId: docRef.id, contentType, size: file.size, uploadedAt: Date.now() });
         }
         await db.collection(COL_ATTEMPTS).doc(s.attemptId).update({ mathWorkFiles: uploaded, mathWorkSubmittedAt: Date.now() });
         statusEl.innerHTML = '<span class="tag good">Desarrollo enviado correctamente a la nube.</span>';
@@ -5122,8 +5193,8 @@ async function finishExam(statusName, reason){
 }
 
 document.addEventListener('visibilitychange', () => { if(live && live.strict && document.hidden) finishExam('infraccion','Cambio o minimización de pestaña/ventana detectado.'); });
-window.addEventListener('blur', () => { if(live && live.strict) finishExam('infraccion','Pérdida de foco o salida de la ventana del examen.'); });
-const onFsChange = () => { if(live && live.strict && !getFullscreenElement()) finishExam('infraccion','Salida del modo pantalla completa.'); };
+window.addEventListener('blur', () => { if(live && live.strict && !live.noFs) finishExam('infraccion','Pérdida de foco o salida de la ventana del examen.'); });
+const onFsChange = () => { if(live && live.strict && !live.noFs && !getFullscreenElement()) finishExam('infraccion','Salida del modo pantalla completa.'); };
 document.addEventListener('fullscreenchange', onFsChange);
 document.addEventListener('webkitfullscreenchange', onFsChange);
 // Si el estudiante cierra o recarga la ventana: se registra la infracción en la nube con la evidencia disponible.
